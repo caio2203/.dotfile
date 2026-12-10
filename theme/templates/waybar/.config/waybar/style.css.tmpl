@@ -1,0 +1,61 @@
+/* Gerado por ~/dotfiles/theme/render.sh a partir de palette.env. Não edite aqui.
+   Layout "ilhas": cada grupo é uma caixa de 1px com sombra dura, como as janelas. */
+
+* {
+    font-family: "${FONT_RETRO}";
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: #${FG};
+}
+
+/* ilhas: 3px de margem embaixo/direita dão espaço à sombra; +8px entre ilhas (= gaps_out) */
+#workspaces,
+#mpris,
+#stats,
+#clock {
+    background: #${BG};
+    border: 1px solid #${FG};
+    box-shadow: 3px 3px 0 #${SHADOW};
+    margin: 0 11px 3px 0;
+    padding: 2px 8px;
+}
+#clock { margin-right: 3px; }
+#workspaces { padding: 0; }
+
+#workspaces button {
+    padding: 0 7px;
+    color: #${FG};
+    background: transparent;
+    background-image: none;
+}
+#workspaces button:hover { background: #${LINE}; }
+#workspaces button.active { background: #${ACCENT}; color: #${BG}; } /* seleção por inversão */
+#workspaces button.urgent { color: #${CRIT}; }
+
+#mpris.paused { color: #${DIM}; }
+
+#memory, #cpu, #custom-gpu, #wireplumber, #network, #battery { padding: 0 5px; }
+
+/* vermelho só para estado crítico */
+#memory.critical,
+#cpu.critical,
+#custom-gpu.critical,
+#wireplumber.muted,
+#network.disconnected,
+#battery.critical:not(.charging) {
+    color: #${CRIT};
+}
+
+tooltip {
+    background: #${BG};
+    border: 1px solid #${FG};
+}
+tooltip label { color: #${FG}; }

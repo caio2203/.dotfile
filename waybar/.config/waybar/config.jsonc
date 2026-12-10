@@ -1,0 +1,85 @@
+// Waybar no layout "ilhas": caixas soltas sobre o wallpaper (estilo em style.css, gerado da paleta).
+// Doc: https://github.com/Alexays/Waybar/wiki
+{
+    "layer": "top",
+    "position": "top",
+    "margin-top": 8,
+    "margin-left": 8,
+    "margin-right": 8, // = gaps_out do Hyprland
+    "spacing": 0,
+
+    "modules-left": ["hyprland/workspaces", "mpris"],
+    "modules-right": ["group/stats", "clock"],
+
+    "hyprland/workspaces": {
+        "format": "{id}"
+    },
+
+    // Só o Spotify; some quando nada toca
+    "mpris": {
+        "player": "spotify",
+        "format": "▶ {artist} — {title}",
+        "format-paused": "II {artist} — {title}",
+        "format-stopped": "",
+        "dynamic-len": 40,
+        "tooltip-format": "{artist} — {title}\n{album}"
+    },
+
+    "group/stats": {
+        "orientation": "horizontal",
+        "modules": ["memory", "cpu", "custom/gpu", "wireplumber", "network", "battery"]
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "RAM {used:0.1f}G",
+        "tooltip-format": "{used:0.1f} de {total:0.1f} GiB",
+        "states": { "critical": 90 }
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "CPU {usage}%",
+        "states": { "critical": 90 }
+    },
+
+    // Só a GPU que desenha a tela; nunca acorda a NVIDIA (ver scripts/gpu.sh)
+    "custom/gpu": {
+        "exec": "~/.config/waybar/scripts/gpu.sh",
+        "return-type": "json"
+    },
+
+    "wireplumber": {
+        "format": "VOL {volume}%",
+        "format-muted": "MUDO",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{node_name}"
+    },
+
+    "network": {
+        "interval": 5,
+        "format-ethernet": "CABO",
+        "format-wifi": "WI-FI",
+        "format-linked": "CABO",
+        "format-disconnected": "SEM REDE",
+        "tooltip-format-ethernet": "{ifname} · {ipaddr}",
+        "tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}"
+    },
+
+    "battery": {
+        "bat": "BAT1",
+        "adapter": "ACAD",
+        "interval": 30,
+        "states": { "warning": 20, "critical": 10 },
+        "format": "BAT {capacity}%",
+        "format-charging": "BAT {capacity}%+",
+        "format-plugged": "BAT {capacity}%+",
+        "tooltip-format": "{timeTo}"
+    },
+
+    "clock": {
+        "locale": "pt_BR.UTF-8",
+        "format": "{:L%a, %d %b  %H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    }
+}
