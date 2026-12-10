@@ -2,7 +2,8 @@
 # Faixa preta embaixo; janela ativa invertida, como o workspace ativo da Waybar.
 
 set -g status-position bottom
-set -g status-style "bg=#${BG},fg=#${FG}"
+# bg=default = fundo do próprio terminal (#${BG}); "#${BG}" o tmux manda como a cor 0 do kitty (#1a1a1a)
+set -g status-style "bg=default,fg=#${FG}"
 set -g status-left-length 20
 set -g status-left "#[fg=#${DIM}] #S #[fg=#${LINE}]│ "
 set -g status-right "#[fg=#${DIM}]#(whoami)@#h "
@@ -34,9 +35,9 @@ setw -g copy-mode-mark-style "bg=#${DIM},fg=#${BG}"
 setw -g copy-mode-current-line-number-style "fg=#${FG}"
 
 # menus (botão direito): caixa preta de 1px, item selecionado invertido
-set -g menu-style "bg=#${BG},fg=#${FG}"
+set -g menu-style "bg=default,fg=#${FG}"
 set -g menu-selected-style "bg=#${FG},fg=#${BG}"
-set -g menu-border-style "bg=#${BG},fg=#${FG}"
+set -g menu-border-style "bg=default,fg=#${FG}"
 set -g menu-border-lines single
 set -g display-panes-border-style "fg=#${LINE}"
 
