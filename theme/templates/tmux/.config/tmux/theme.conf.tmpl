@@ -4,6 +4,9 @@
 set -g status-position bottom
 # bg=default = fundo do próprio terminal (#${BG}); "#${BG}" o tmux manda como a cor 0 do kitty (#1a1a1a)
 set -g status-style "bg=default,fg=#${FG}"
+# status-bg/status-fg antigos (ex.: "black"/"white") vencem o status-style e sobrevivem a recarregar: zera
+set -gu status-bg
+set -gu status-fg
 set -g status-left-length 20
 set -g status-left "#[fg=#${DIM}] #S #[fg=#${LINE}]│ "
 set -g status-right "#[fg=#${DIM}]#(whoami)@#h "
