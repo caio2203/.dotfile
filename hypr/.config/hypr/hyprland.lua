@@ -104,17 +104,39 @@ else
     internal_on()
 end
 
--- Fechar a tampa desliga a interna; abrir religa
-hl.bind("switch:on:Lid Switch",  internal_off, { locked = true })
-hl.bind("switch:off:Lid Switch", internal_on,  { locked = true })
+-- Workspaces: 1–4 sempre existem no monitor principal (externo; ou a interna, se for a única).
+-- Com externo + interna aberta, a interna fica só com o 5.
+-- Regras são por nome de workspace: redeclarar substitui a anterior.
+local function sync_workspaces()
+    local ext, int = hl.get_monitor(EXTERNAL), hl.get_monitor(INTERNAL) -- nil se ausente/desligado
+    local main = ext and EXTERNAL or INTERNAL
+    for i = 1, 4 do
+        hl.workspace_rule({ workspace = tostring(i), monitor = main, persistent = true, default = i == 1 })
+        local w = hl.get_workspace(i)
+        if w and w.monitor and w.monitor.name ~= main then
+            hl.dispatch(hl.dsp.workspace.move({ workspace = i, monitor = main }))
+        end
+    end
+    local both = ext ~= nil and int ~= nil
+    hl.workspace_rule({ workspace = "5", monitor = INTERNAL, persistent = true, default = true, enabled = both })
+    if both then int:set_workspace(5) end
+end
+
+-- Fechar a tampa desliga a interna; abrir religa. O monitor liga/desliga de forma assíncrona,
+-- então os workspaces sincronizam um instante depois.
+local function sync_soon() hl.timer(sync_workspaces, { timeout = 500, type = "oneshot" }) end
+hl.bind("switch:on:Lid Switch",  function() internal_off(); sync_soon() end, { locked = true })
+hl.bind("switch:off:Lid Switch", function() internal_on();  sync_soon() end, { locked = true })
 
 -- Plugou o monitor com a tampa fechada: desliga a interna
 hl.on("monitor.added", function()
     if lid_closed() then internal_off() end
+    sync_workspaces()
 end)
+hl.on("monitor.removed", sync_workspaces)
+sync_workspaces()
 
--- Workspace 1 e cursor começam no monitor externo
-hl.workspace_rule({ workspace = "1", monitor = EXTERNAL, default = true })
+-- Cursor começa no monitor externo
 hl.config({ cursor = { default_monitor = EXTERNAL } })
 
 
