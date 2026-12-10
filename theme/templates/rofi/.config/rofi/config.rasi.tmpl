@@ -1,0 +1,69 @@
+/* Gerado por ~/dotfiles/theme/render.sh a partir de palette.env. Não edite aqui.
+   Launcher como janela System 6: título, campo de busca, lista só texto, seleção invertida, sombra dura. */
+
+configuration {
+    modi: "drun";
+    show-icons: false;
+    drun-display-format: "{name}";
+    font: "${FONT_RETRO} 12px";
+}
+
+@theme "/dev/null" /* parte do zero: o tema padrão do rofi pinta itens, divisórias e fundo */
+
+* {
+    bg:     #${BG};
+    fg:     #${FG};
+    dim:    #${DIM};
+    shadow: #${SHADOW};
+    background-color: transparent;
+    text-color: @fg;
+}
+
+/* a "sombra" é a borda direita/inferior da janela transparente, colada na caixa de 1px */
+window {
+    width: 420px;
+    border: 0 3px 3px 0;
+    border-color: @shadow;
+}
+
+mainbox {
+    background-color: @bg;
+    border: 1px;
+    border-color: @fg;
+    spacing: 0;
+    children: [ "textbox-title", "inputbar", "listview" ];
+}
+
+textbox-title {
+    expand: false;
+    str: "Aplicativos";
+    horizontal-align: 0.5;
+    padding: 4px;
+    border: 0 0 1px 0;
+    border-color: @fg;
+}
+
+inputbar {
+    margin: 8px;
+    padding: 4px 6px;
+    border: 1px;
+    border-color: @fg;
+    children: [ "entry" ];
+}
+entry {
+    placeholder: "";
+    cursor-color: @fg;
+}
+
+listview {
+    lines: 8;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 0;
+    padding: 0 8px 8px 8px;
+}
+element { padding: 3px 6px; }
+element selected.normal { background-color: @fg; text-color: @bg; } /* seleção por inversão */
+element-text { background-color: inherit; text-color: inherit; }
+
+message, textbox { text-color: @dim; }
