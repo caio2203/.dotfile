@@ -266,6 +266,7 @@ hl.config({
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
         background_color        = "rgb(" .. theme.bg .. ")",
+        font_family             = theme.font_retro, -- textos do próprio Hyprland (groupbar, avisos)
     },
 })
 

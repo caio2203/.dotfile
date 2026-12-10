@@ -4,6 +4,7 @@ return {
     fg     = "ffffff",
     shadow = "1a1a1a",
 
-    font_ui   = "Adwaita Sans",
-    font_mono = "FiraCode Nerd Font",
+    font_ui    = "Adwaita Sans",
+    font_retro = "ChicagoFLF",
+    font_mono  = "Departure Mono",
 }

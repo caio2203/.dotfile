@@ -1,0 +1,5 @@
+ChicagoFLF 2.1, por Robin Casady.
+O autor colocou a fonte em domínio público ("I consider ChicagoFLF and
+CheckboxFLF to be in the public domain. You are free to use them as you wish").
+Origem: https://fontlibrary.org/en/font/chicagoflf
+sha256 do zip original: a5c1ff8aeb06505c77e6286fb63b6350494a9b030b688c212322d331d9d2278f

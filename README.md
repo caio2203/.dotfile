@@ -13,7 +13,8 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 ```sh
 cd ~/dotfiles
 theme/render.sh              # gera os arquivos de tema a partir da paleta
-stow -t ~ hypr kitty         # cria os links em ~/.config
+stow -t ~ hypr kitty fonts fontconfig   # cria os links em ~/.config e ~/.local/share/fonts
+fc-cache -f
 hyprctl reload
 ```
 
