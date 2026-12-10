@@ -7,8 +7,14 @@ set -g status-left-length 20
 set -g status-left "#[fg=#${DIM}] #S #[fg=#${LINE}]│ "
 set -g status-right "#[fg=#${DIM}]#(whoami)@#h "
 
+# janela atual invertida; o padrão do tmux 3.8 sublinha (underscore), por isso os *-current-style explícitos
 setw -g window-status-format " #I #W "
-setw -g window-status-current-format "#[bg=#${FG},fg=#${BG}] #I #W "
+setw -g window-status-current-format " #I #W "
+setw -g window-status-style default
+setw -g window-status-current-style "bg=#${FG},fg=#${BG}"
+setw -g window-status-last-style default
+setw -g pane-status-current-style "bg=#${FG},fg=#${BG}"
+setw -g session-status-current-style "bg=#${FG},fg=#${BG}"
 setw -g window-status-separator ""
 setw -g window-status-activity-style "fg=#${CRIT}"
 setw -g window-status-bell-style "fg=#${CRIT}"
@@ -22,6 +28,17 @@ set -g pane-border-lines single
 set -g message-style "bg=#${FG},fg=#${BG}"
 set -g message-command-style "bg=#${FG},fg=#${BG}"
 setw -g mode-style "bg=#${FG},fg=#${BG}"
+setw -g copy-mode-match-style "bg=#${LINE},fg=#${FG}"
+setw -g copy-mode-current-match-style "bg=#${FG},fg=#${BG}"
+setw -g copy-mode-mark-style "bg=#${DIM},fg=#${BG}"
+setw -g copy-mode-current-line-number-style "fg=#${FG}"
+
+# menus (botão direito): caixa preta de 1px, item selecionado invertido
+set -g menu-style "bg=#${BG},fg=#${FG}"
+set -g menu-selected-style "bg=#${FG},fg=#${BG}"
+set -g menu-border-style "bg=#${BG},fg=#${FG}"
+set -g menu-border-lines single
+set -g display-panes-border-style "fg=#${LINE}"
 
 set -g display-panes-active-colour "#${FG}"
 set -g display-panes-colour "#${DIM}"
