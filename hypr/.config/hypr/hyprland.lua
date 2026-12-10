@@ -209,7 +209,7 @@ hl.config({
 
 -- Animações curtas e lineares (speed em décimos de segundo: 1.2 = 120ms)
 hl.curve("linear", { type = "bezier", points = { {0, 0}, {1, 1} } })
-hl.curve("snap",   { type = "bezier", points = { {0.2, 0}, {0, 1} } }) -- desacelera rápido, sem "mola"
+hl.curve("snap",   { type = "bezier", points = { {0.33, 1}, {0.68, 1} } }) -- desaceleração suave (easeOutCubic), sem "mola"
 
 hl.animation({ leaf = "global",     enabled = true, speed = 1.5, bezier = "snap" })
 hl.animation({ leaf = "windowsIn",  enabled = true, speed = 1.2, bezier = "snap",   style = "popin 95%" })
@@ -218,7 +218,7 @@ hl.animation({ leaf = "windowsMove",enabled = true, speed = 1.5, bezier = "snap"
 hl.animation({ leaf = "fade",       enabled = true, speed = 1.2, bezier = "linear" })
 hl.animation({ leaf = "border",     enabled = true, speed = 1,   bezier = "linear" })
 hl.animation({ leaf = "layers",     enabled = true, speed = 1.2, bezier = "snap",   style = "fade" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1.5, bezier = "snap",   style = "slide" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2,   bezier = "snap",   style = "slidefade 20%" }) -- desliza pouco: menos salto por quadro
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 3,   bezier = "snap" })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
