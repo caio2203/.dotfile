@@ -19,6 +19,48 @@
 local theme = require("theme")
 
 
+-------------
+---- GPU ----
+-------------
+
+-- O Hyprland renderiza na Intel por padrão, mas o HDMI está ligado na NVIDIA: cada quadro
+-- do monitor externo é copiado entre GPUs e as animações perdem fluidez.
+-- Na tomada e com HDMI conectado, a NVIDIA vira a GPU principal (ela já fica acordada
+-- para o HDMI). Fora disso, nada muda. Decidido no login; trocar tomada/HDMI depois exige relogar.
+-- Escape: crie ~/.config/hypr/forcar-intel para sempre usar a Intel.
+-- Doc: https://wiki.hypr.land/configuring/extra/multi-gpu/
+local function read(path)
+    local f = io.open(path)
+    if not f then return nil end
+    local s = f:read("a")
+    f:close()
+    return s
+end
+
+local function pick_gpu()
+    if read(os.getenv("HOME") .. "/.config/hypr/forcar-intel") then return end
+
+    -- cardN muda entre boots: identifica pelo fabricante (0x10de NVIDIA, 0x8086 Intel)
+    local nvidia, intel
+    for i = 0, 9 do
+        local vendor = read("/sys/class/drm/card" .. i .. "/device/vendor") or ""
+        if vendor:find("0x10de") then nvidia = "/dev/dri/card" .. i end
+        if vendor:find("0x8086") then intel  = "/dev/dri/card" .. i end
+    end
+    if not (nvidia and intel) then return end
+
+    local on_ac = (read("/sys/class/power_supply/ACAD/online") or ""):find("1") ~= nil
+    local p = io.popen("cat " .. nvidia:gsub("/dev/dri/", "/sys/class/drm/") .. "-HDMI-*/status 2>/dev/null")
+    local hdmi = p and p:read("a"):find("^connected") ~= nil or false
+    if p then p:close() end
+
+    if on_ac and hdmi then
+        hl.env("AQ_DRM_DEVICES", nvidia .. ":" .. intel) -- NVIDIA principal, Intel para a tela interna
+    end
+end
+pick_gpu()
+
+
 ------------------
 ---- MONITORS ----
 ------------------
