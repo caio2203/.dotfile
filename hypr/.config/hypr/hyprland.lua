@@ -97,6 +97,7 @@ local menu        = "hyprlauncher"
 --
 hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent") -- pedidos de senha de apps gráficos
 end)
 
 -- hl.on("hyprland.start", function ()
@@ -139,48 +140,65 @@ hl.env("HYPRCURSOR_SIZE", "24")
 ---- LOOK AND FEEL ----
 -----------------------
 
--- Refer to https://wiki.hypr.land/configuring/core/config-options/
+-- System 6 invertido: borda de 1px, cantos retos, sombra dura sem desfoque.
+-- Opções: https://wiki.hypr.land/configuring/core/config-options/ (tipos em /usr/share/hypr/stubs/hl.meta.lua)
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
+        gaps_in  = 4,
+        gaps_out = 8,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = "rgb(" .. theme.accent .. ")",
-            inactive_border = "rgb(" .. theme.line .. ")",
+            active_border   = "rgb(" .. theme.accent .. ")", -- janela focada: branca
+            inactive_border = "rgb(" .. theme.line .. ")",   -- sem foco: cinza
         },
 
-        -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
         resize_on_border = false,
-
-        -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-        allow_tearing = false,
-
-        layout = "dwindle",
+        allow_tearing    = false,
+        layout           = "dwindle",
     },
 
     decoration = {
-        rounding       = 0, -- quadrado (antes: 10)
-        rounding_power = 2,
+        rounding = 0,
 
-        -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
 
+        -- Sombra dura: aparece range + offset = 3px à direita e embaixo; em cima/esquerda fica escondida
         shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = "rgba(" .. theme.shadow .. "ee)",
+            enabled = true,
+            sharp   = true,
+            range   = 1,
+            offset  = { 2, 2 },
+            color   = "rgb(" .. theme.shadow .. ")",
         },
 
-        blur = {
-            enabled   = true,
-            size      = 3,
-            passes    = 1,
-            vibrancy  = 0.1696,
+        -- Sem blur: visual chapado e menos GPU/bateria
+        blur = { enabled = false },
+    },
+
+    -- Abas de grupos de janelas no mesmo estilo
+    group = {
+        col = {
+            border_active          = "rgb(" .. theme.accent .. ")",
+            border_inactive        = "rgb(" .. theme.line .. ")",
+            border_locked_active   = "rgb(" .. theme.accent .. ")",
+            border_locked_inactive = "rgb(" .. theme.line .. ")",
+        },
+        groupbar = {
+            font_family         = theme.font_retro,
+            font_size           = 11,
+            height              = 16,
+            gradients           = true, -- aba preenchida: ativa invertida (fundo claro, texto preto)
+            rounding            = 0,
+            indicator_height    = 0,
+            col = {
+                active   = "rgb(" .. theme.accent .. ")",
+                inactive = "rgb(" .. theme.bg .. ")",
+            },
+            text_color          = "rgb(" .. theme.bg .. ")",
+            text_color_inactive = "rgb(" .. theme.dim .. ")",
         },
     },
 
@@ -189,33 +207,19 @@ hl.config({
     },
 })
 
--- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
-hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
-hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1}    } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}     } })
+-- Animações curtas e lineares (speed em décimos de segundo: 1.2 = 120ms)
+hl.curve("linear", { type = "bezier", points = { {0, 0}, {1, 1} } })
+hl.curve("snap",   { type = "bezier", points = { {0.2, 0}, {0, 1} } }) -- desacelera rápido, sem "mola"
 
--- Default springs
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
-
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "global",     enabled = true, speed = 1.5, bezier = "snap" })
+hl.animation({ leaf = "windowsIn",  enabled = true, speed = 1.2, bezier = "snap",   style = "popin 95%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1,   bezier = "linear", style = "popin 95%" })
+hl.animation({ leaf = "windowsMove",enabled = true, speed = 1.5, bezier = "snap" })
+hl.animation({ leaf = "fade",       enabled = true, speed = 1.2, bezier = "linear" })
+hl.animation({ leaf = "border",     enabled = true, speed = 1,   bezier = "linear" })
+hl.animation({ leaf = "layers",     enabled = true, speed = 1.2, bezier = "snap",   style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1.5, bezier = "snap",   style = "slide" })
+hl.animation({ leaf = "zoomFactor", enabled = true, speed = 3,   bezier = "snap" })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- "Smart gaps" / "No gaps when only"
