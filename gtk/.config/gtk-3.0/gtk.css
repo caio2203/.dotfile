@@ -1,0 +1,174 @@
+/* Gerado por ~/dotfiles/theme/render.sh a partir de palette.env. Não edite aqui.
+   Apps GTK3 (LibreOffice, galculator, seletor de arquivos) no estilo System 6, sobre o adw-gtk3-dark:
+   cantos retos, contornos de 1px, sem gradientes, seleção invertida, menus com sombra dura.
+   Desfazer: apagar este arquivo e reabrir os apps. */
+
+/* cores nomeadas do adw-gtk3 */
+@define-color accent_color          #e6e6e6;
+@define-color accent_bg_color       #e6e6e6;
+@define-color accent_fg_color       #000000;
+@define-color destructive_color     #ff5f5f;
+@define-color destructive_bg_color  #ff5f5f;
+@define-color destructive_fg_color  #000000;
+@define-color error_color           #ff5f5f;
+@define-color error_bg_color        #ff5f5f;
+@define-color error_fg_color        #000000;
+@define-color warning_color         #e6e6e6;
+@define-color success_color         #e6e6e6;
+@define-color window_bg_color       #000000;
+@define-color window_fg_color       #e6e6e6;
+@define-color view_bg_color         #000000;
+@define-color view_fg_color         #e6e6e6;
+@define-color headerbar_bg_color    #000000;
+@define-color headerbar_fg_color    #e6e6e6;
+@define-color headerbar_border_color #e6e6e6;
+@define-color headerbar_backdrop_color #000000;
+@define-color headerbar_shade_color #4a4a4a;
+@define-color sidebar_bg_color      #000000;
+@define-color sidebar_fg_color      #e6e6e6;
+@define-color sidebar_backdrop_color #000000;
+@define-color sidebar_shade_color   #4a4a4a;
+@define-color card_bg_color         #000000;
+@define-color card_fg_color         #e6e6e6;
+@define-color card_shade_color      #4a4a4a;
+@define-color dialog_bg_color       #000000;
+@define-color dialog_fg_color       #e6e6e6;
+@define-color popover_bg_color      #000000;
+@define-color popover_fg_color      #e6e6e6;
+@define-color shade_color           #4a4a4a;
+@define-color scrollbar_outline_color #000000;
+
+* {
+    border-radius: 0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+/* seleção por inversão */
+selection,
+*:selected,
+*:selected:focus {
+    background-color: #e6e6e6;
+    color: #000000;
+}
+
+/* botões e campos: contorno de 1px, sem gradiente nem sombra */
+button,
+entry,
+spinbutton,
+combobox button,
+.linked > button,
+.linked > entry {
+    background-image: none;
+    background-color: #000000;
+    color: #e6e6e6;
+    border: 1px solid #e6e6e6;
+    box-shadow: none;
+}
+button.flat,
+headerbar button.flat {
+    border-color: transparent;
+}
+button:hover,
+button.flat:hover {
+    background-color: #4a4a4a;
+}
+button:active,
+button:checked {
+    background-color: #e6e6e6;
+    color: #000000;
+}
+button:disabled,
+entry:disabled {
+    color: #8a8a8a;
+    border-color: #4a4a4a;
+}
+button.suggested-action,
+button.default {
+    border: 2px solid #e6e6e6; /* botão padrão: borda dupla */
+}
+button.destructive-action {
+    border-color: #ff5f5f;
+    color: #ff5f5f;
+    background-color: #000000;
+}
+entry:focus,
+spinbutton:focus {
+    border-color: #e6e6e6;
+    box-shadow: inset 0 0 0 1px #e6e6e6;
+}
+
+/* barras e divisórias de 1px */
+headerbar,
+.titlebar,
+toolbar,
+menubar {
+    background-image: none;
+    background-color: #000000;
+    box-shadow: none;
+}
+headerbar,
+.titlebar {
+    border-bottom: 1px solid #e6e6e6;
+}
+separator {
+    background-color: #4a4a4a;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* menus e popovers: caixa preta, borda 1px, sombra dura */
+menu,
+.menu,
+.context-menu,
+popover.background,
+popover > contents {
+    background-color: #000000;
+    color: #e6e6e6;
+    border: 1px solid #e6e6e6;
+    box-shadow: 3px 3px 0 #505050;
+}
+menuitem:hover,
+menu menuitem:hover,
+popover modelbutton:hover {
+    background-color: #e6e6e6;
+    color: #000000;
+}
+menubar > menuitem:hover {
+    background-color: #e6e6e6;
+    color: #000000;
+    box-shadow: none;
+}
+
+/* abas, checkbox, radio, barras de rolagem */
+notebook > header tab:checked {
+    background-color: #e6e6e6;
+    color: #000000;
+}
+check,
+radio {
+    background-image: none;
+    background-color: #000000;
+    border: 1px solid #e6e6e6;
+    color: #000000;
+}
+check:checked,
+radio:checked {
+    background-color: #e6e6e6;
+}
+scrollbar slider {
+    background-color: #8a8a8a;
+    border: none;
+    min-width: 6px;
+    min-height: 6px;
+}
+scrollbar slider:hover {
+    background-color: #e6e6e6;
+}
+
+tooltip,
+tooltip.background {
+    background-color: #000000;
+    color: #e6e6e6;
+    border: 1px solid #e6e6e6;
+}

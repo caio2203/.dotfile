@@ -1,0 +1,23 @@
+-- Gerado por ~/dotfiles/theme/render.sh a partir de palette.env. Não edite aqui.
+-- Visualizador de imagens: fundo preto, texto retrô, galeria com seleção de borda 1px.
+-- Só sobrescreve o visual; atalhos ficam os padrões (doc: /usr/share/swayimg/example.lua).
+
+swayimg.decoration = false -- o Hyprland já desenha a borda de 1px
+
+swayimg.text.font = "${FONT_RETRO}"
+swayimg.text.size = 16
+swayimg.text.color = 0xff${FG}
+swayimg.text.background = 0x00000000
+swayimg.text.shadow = 0x00000000
+
+swayimg.viewer.set_window_background(0xff${BG})
+swayimg.viewer.mark_color = 0xff${CRIT}
+swayimg.slideshow.set_window_background(0xff${BG})
+
+swayimg.gallery.window_color = 0xff${BG}
+swayimg.gallery.unselected_color = 0xff${BG}
+swayimg.gallery.selected_color = 0xff${BG}
+swayimg.gallery.border_color = 0xff${FG}
+swayimg.gallery.border_size = 1
+swayimg.gallery.padding_size = 8
+swayimg.gallery.selected_scale = 1.0

@@ -14,3 +14,17 @@ find templates -name '*.tmpl' | while read -r t; do
     envsubst "$vars" < "$t" > "$out"
     echo "gerado: ${out#../}"
 done
+
+# galculator reescreve a própria config ao sair, então ela não é versionada:
+# só as cores/fontes do visor são ajustadas aqui (criando a config se ainda não existir).
+g="${XDG_CONFIG_HOME:-$HOME/.config}/galculator/galculator.conf"
+mkdir -p "$(dirname "$g")"
+[ -f "$g" ] || printf '[general]\n' > "$g"
+for kv in "display_bkg_color=\"#$BG\"" "display_result_color=\"#$FG\"" "display_stack_color=\"#$FG\"" \
+          "display_module_active_color=\"#$FG\"" "display_module_inactive_color=\"#$LINE\"" \
+          "display_result_font=\"$FONT_RETRO 26\"" "display_stack_font=\"$FONT_RETRO 11\"" \
+          "display_module_font=\"$FONT_RETRO 9\""; do
+    k=${kv%%=*}
+    if grep -q "^$k=" "$g"; then sed -i "s|^$k=.*|$kv|" "$g"; else sed -i "/^\[general\]/a $kv" "$g"; fi
+done
+echo "ajustado: $g"
