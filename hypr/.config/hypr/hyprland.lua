@@ -162,6 +162,7 @@ local menu        = "rofi -show drun"
 hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("waybar")
+    hl.exec_cmd("hypridle") -- bloqueio por inatividade e antes de suspender (hypridle.conf)
     hl.exec_cmd("systemctl --user start hyprpolkitagent") -- pedidos de senha de apps gráficos
 end)
 
@@ -336,6 +337,8 @@ hl.config({
         disable_hyprland_logo   = true,
         background_color        = "rgb(" .. theme.bg .. ")",
         font_family             = theme.font_retro, -- textos do próprio Hyprland (groupbar, avisos)
+        -- se o hyprlock cair, permite relançá-lo (de um TTY: hyprlock) em vez de ficar preso na tela de erro
+        allow_session_lock_restore = true,
     },
 })
 
@@ -403,6 +406,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session")) -- o hypridle abre o hyprlock
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 

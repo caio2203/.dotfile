@@ -1,0 +1,82 @@
+# Gerado por ~/dotfiles/theme/render.sh a partir de palette.env. Não edite aqui.
+# Bloqueio como caixa de diálogo do System 6 sobre o wallpaper. Doc: https://wiki.hypr.land/Hypr-Ecosystem/hyprlock/
+# Limpar a senha digitada: Esc, Ctrl+U ou Ctrl+Backspace.
+
+general {
+    hide_cursor = true
+}
+
+# mesmo wallpaper do hyprpaper.conf, nítido
+background {
+    monitor =
+    path = /home/caio/Imagens/wallpaper/wallpaperflare.com_wallpaper_full_hd.jpg
+    blur_passes = 0
+}
+
+# sombra dura: mesma caixa deslocada 3px para a direita e para baixo (desenhada antes da caixa)
+shape {
+    monitor =
+    size = 360, 200
+    color = rgb(${SHADOW})
+    rounding = 0
+    position = 3, -3
+    halign = center
+    valign = center
+}
+
+shape {
+    monitor =
+    size = 360, 200
+    color = rgb(${BG})
+    border_size = 1
+    border_color = rgb(${FG})
+    rounding = 0
+    position = 0, 0
+    halign = center
+    valign = center
+}
+
+label {
+    monitor =
+    text = $TIME
+    color = rgb(${FG})
+    font_family = ${FONT_RETRO}
+    font_size = 40
+    position = 0, 50
+    halign = center
+    valign = center
+}
+
+label {
+    monitor =
+    text = cmd[update:60000] LC_TIME=pt_BR.UTF-8 date +"%A, %d de %B"
+    color = rgb(${DIM})
+    font_family = ${FONT_RETRO}
+    font_size = 12
+    position = 0, 8
+    halign = center
+    valign = center
+}
+
+input-field {
+    monitor =
+    size = 300, 32
+    outline_thickness = 1
+    outer_color = rgb(${FG})
+    inner_color = rgb(${BG})
+    font_color = rgb(${FG})
+    check_color = rgb(${DIM})
+    fail_color = rgb(${CRIT})
+    capslock_color = rgb(${CRIT})
+    rounding = 0
+    dots_rounding = 0
+    dots_size = 0.25
+    dots_spacing = 0.4
+    fade_on_empty = false
+    font_family = ${FONT_RETRO}
+    placeholder_text = Senha
+    fail_text = Senha incorreta
+    position = 0, -50
+    halign = center
+    valign = center
+}
