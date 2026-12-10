@@ -1,0 +1,22 @@
+# Gerado por ~/dotfiles/theme/render.sh a partir de palette.env. Não edite aqui.
+# Notificações: caixa preta, borda 1px, cantos retos, só texto. Doc: man 5 mako
+font=${FONT_RETRO} 12px
+background-color=#${BG}
+text-color=#${FG}
+border-color=#${FG}
+border-size=1
+border-radius=0
+padding=8,10
+width=320
+icons=0
+format=%s\n<span color="#${DIM}">%b</span>
+
+# canto superior direito, alinhada às ilhas da barra (8px de gap; +3px da sombra delas à direita)
+anchor=top-right
+margin=8,11
+
+default-timeout=5000
+
+[urgency=critical]
+border-color=#${CRIT}
+default-timeout=0
