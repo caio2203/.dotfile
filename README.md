@@ -18,6 +18,17 @@ fc-cache -f
 hyprctl reload
 ```
 
+## Cursor (gerado, não versionado)
+
+`theme/gen-cursor.py` monta o tema `System6-cursor` com os cursores originais do Mac clássico, lidos de um clone local
+(arte da Apple, sem licença declarada, por isso não fica neste repositório):
+
+```sh
+git clone https://github.com/zenwheel/classic-mac-cursors ~/.local/src/classic-mac-cursors
+theme/render.sh        # gera ~/.local/share/icons/System6-cursor
+hyprctl setcursor System6-cursor 32   # 32 = 2x; 16 = tamanho original
+```
+
 ## Trocar cores ou fontes
 
 Edite `theme/palette.env`, rode `theme/render.sh` e recarregue os apps.
