@@ -12,13 +12,25 @@ confirm() { # $1 = pergunta, $2 = rótulo da ação
 
 choice=$(printf '%s\n' "Bloquear" "Suspender" "Sair" "Reiniciar" "Desligar" | menu "Energia" 5) || exit 0
 
+# Sair/reiniciar/desligar passam pelo hyprshutdown: ele fecha os apps com calma, sai do Hyprland e só então roda o
+# comando final. Sem ele, os programas perdem o compositor de repente e travam (portais, hyprpaper), e o systemd
+# marca as unidades como falhas no login seguinte.
+leave() { # $1 = texto na tela, $2 = comando final (vazio = só encerrar a sessão)
+    if command -v hyprshutdown > /dev/null 2>&1; then
+        hyprshutdown -t "$1" ${2:+-p "$2"}
+    elif [[ -n $2 ]]; then
+        sh -c "$2"
+    else
+        hyprctl dispatch 'hl.dsp.exit()'
+    fi
+}
+
 case $choice in
     Bloquear)  loginctl lock-session ;;
     Suspender) systemctl suspend ;; # o hypridle bloqueia a tela antes de dormir
-    Sair)      confirm "Encerrar a sessão?" "Sair" &&
-                   { command -v hyprshutdown > /dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'; } ;;
-    Reiniciar) confirm "Reiniciar o computador?" "Reiniciar" && systemctl reboot ;;
-    Desligar)  confirm "Desligar o computador?" "Desligar" && systemctl poweroff ;;
+    Sair)      confirm "Encerrar a sessão?" "Sair" && leave "Saindo..." "" ;;
+    Reiniciar) confirm "Reiniciar o computador?" "Reiniciar" && leave "Reiniciando..." "systemctl reboot" ;;
+    Desligar)  confirm "Desligar o computador?" "Desligar" && leave "Desligando..." "systemctl poweroff" ;;
 esac
 
 exit 0 # cancelar não é erro
