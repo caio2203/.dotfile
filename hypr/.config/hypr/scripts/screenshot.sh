@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Gerado por ~/dotfiles/theme/render.sh a partir de palette.env. Não edite aqui.
 # Captura de tela estilo Windows (Super+Shift+S):
 # escolhe o modo, congela a tela, copia para a área de transferência e salva em ~/Imagens/Capturas de tela
 
@@ -6,9 +7,13 @@ dir="$(xdg-user-dir PICTURES)/Capturas de tela"
 mkdir -p "$dir"
 file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
 
+# menu no estilo do launcher (rofi): só o título e a lista, sem campo de busca
 choice=$(printf '%s\n' "Recorte" "Janela" "Monitor" "Todas as telas" |
-    wofi --dmenu --prompt "Captura de tela" --lines 5 --width 300 --cache-file /dev/null) || exit 0
+    rofi -dmenu -no-custom -i -theme-str 'textbox-title { str: "Captura de tela"; } inputbar { enabled: false; } listview { lines: 4; } window { width: 300px; }') || exit 0
 sleep 0.3 # deixa o menu sumir antes de capturar
+
+# seleção do slurp: fora da área escurecido, contorno de 1px na cor do texto, medidas em ChicagoFLF
+slurp_opts=(-b "#00000099" -c "#e6e6e6ff" -s "#00000000" -B "#e6e6e633" -w 1 -F "ChicagoFLF")
 
 # Captura tudo ANTES de congelar: o grim não inclui o cursor, e a mira do hyprpicker fica de fora
 full=$(mktemp --suffix=.png)
@@ -22,15 +27,15 @@ sleep 0.1
 
 case "$choice" in
     Recorte)
-        geom=$(slurp -d) || exit 0 ;;
+        geom=$(slurp "${slurp_opts[@]}" -d) || exit 0 ;;
     Janela)
         # clique na janela: só as visíveis nos workspaces ativos de cada monitor
         ws=$(hyprctl monitors -j | jq -c '[.[].activeWorkspace.id]')
         geom=$(hyprctl clients -j | jq -r --argjson ws "$ws" \
             '.[] | select(.mapped and (.hidden | not) and (.workspace.id | IN($ws[])))
-                 | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | slurp -r) || exit 0 ;;
+                 | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | slurp "${slurp_opts[@]}" -r) || exit 0 ;;
     Monitor)
-        geom=$(slurp -o -r) || exit 0 ;; # clique no monitor
+        geom=$(slurp "${slurp_opts[@]}" -o -r) || exit 0 ;; # clique no monitor
     "Todas as telas")
         geom="" ;;
     *) exit 0 ;;
