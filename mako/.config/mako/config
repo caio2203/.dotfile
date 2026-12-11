@@ -20,3 +20,20 @@ default-timeout=5000
 [urgency=critical]
 border-color=#ff5f5f
 default-timeout=0
+
+# OSD de volume/brilho (hypr/scripts/osd.sh): barra de progresso embaixo no centro, some em 1,2 s e não vai ao histórico
+[app-name=osd]
+anchor=bottom-center
+outer-margin=0,0,64,0
+margin=0
+width=240
+padding=8,10
+format=%s
+text-alignment=center
+progress-color=source #4a4a4a
+default-timeout=1200
+history=0
+
+# mudo: borda vermelha, mesmo tempo curto
+[app-name=osd urgency=critical]
+default-timeout=1200
