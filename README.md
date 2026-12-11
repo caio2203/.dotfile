@@ -28,7 +28,7 @@ hyprctl reload               # e relogue: variáveis de ambiente (Qt, cursor, GP
 
 O prompt usa o tema `system6` do oh-my-posh: no `~/.zshrc`, `eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/themes/system6.json)"`.
 
-O `render.sh` também grava `Theme=System6` no `kdeglobals` e ajusta o visor do galculator (apps que reescrevem a
+O `render.sh` também grava `Theme=System6` e `[UiSettings] ColorScheme=System6` no `kdeglobals` (o esquema `~/.local/share/color-schemes/System6.colors` é o que dá cor ao texto do Dolphin; sem ele cai no Breeze claro) e ajusta o visor do galculator (apps que reescrevem a
 própria config, por isso esses arquivos não são versionados).
 
 ## Escolha da GPU
