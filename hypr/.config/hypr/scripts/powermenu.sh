@@ -3,7 +3,7 @@
 # com "Cancelar" como primeira opção (Enter sem querer não faz nada).
 
 menu() { # $1 = título, $2 = nº de linhas; as opções vêm do stdin
-    rofi -dmenu -no-custom -i -theme-str "textbox-title { str: \"$1\"; } inputbar { enabled: false; } listview { lines: $2; } window { width: 300px; }"
+    rofi -dmenu -no-custom -i -theme-str "textbox-title { str: \"$1\"; } inputbar { enabled: false; } listview { lines: $2; padding: 8px; } window { width: 300px; }"
 }
 
 confirm() { # $1 = pergunta, $2 = rótulo da ação
