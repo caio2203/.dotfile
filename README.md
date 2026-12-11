@@ -10,13 +10,39 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 
 ## Instalar
 
+Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent kitty tmux swayimg galculator
+adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl`.
+
 ```sh
 cd ~/dotfiles
-theme/render.sh              # gera os arquivos de tema a partir da paleta
-stow -t ~ hypr kitty fonts fontconfig   # cria os links em ~/.config e ~/.local/share/fonts
+theme/render.sh              # gera temas, ícones e cursor a partir da paleta (ver abaixo)
+stow -t ~ hypr kitty tmux waybar mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
 fc-cache -f
-hyprctl reload
+gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
+gsettings set org.gnome.desktop.interface icon-theme 'System6'
+gsettings set org.gnome.desktop.interface cursor-theme 'System6-cursor'
+hyprctl reload               # e relogue: variáveis de ambiente (Qt, cursor, GPU) só valem no login
 ```
+
+O `render.sh` também grava `Theme=System6` no `kdeglobals` e ajusta o visor do galculator (apps que reescrevem a
+própria config, por isso esses arquivos não são versionados).
+
+## Escolha da GPU
+
+Na tomada e com o HDMI conectado, o `hyprland.lua` usa a NVIDIA como GPU principal (o HDMI está ligado nela); fora
+disso, a Intel. A decisão é tomada no login: para voltar à Intel, desconecte o HDMI e relogue, ou crie
+`~/.config/hypr/forcar-intel`.
+
+## Atalhos
+
+`Super+R` launcher, `Super+L` bloqueia, `Super+M` menu de energia, `Super+Shift+S` captura de tela, `Super+T` terminal,
+`Super+E` arquivos, `Super+1..4` workspaces (a tela interna fica com o 5 quando há HDMI). Teclas de volume, microfone e
+brilho mostram um OSD (`hypr/scripts/osd.sh`).
+
+## Gerado e não versionado
+
+`theme/render.sh` produz, além dos arquivos versionados (cada `templates/*.tmpl` vira um arquivo no pacote):
+`~/.local/share/icons/System6` (ícones monocromáticos a partir do Breeze Dark) e `System6-cursor` (ver abaixo).
 
 ## Cursor (gerado, não versionado)
 
