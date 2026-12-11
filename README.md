@@ -17,6 +17,8 @@ adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboar
 cd ~/dotfiles
 theme/render.sh              # gera temas, ícones e cursor a partir da paleta (ver abaixo)
 stow -t ~ hypr kitty tmux waybar mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
+mkdir -p ~/.config/systemd/user && stow --no-folding -t ~ systemd   # o systemd não lê drop-ins em pasta-link
+systemctl --user daemon-reload
 fc-cache -f
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 gsettings set org.gnome.desktop.interface icon-theme 'System6'
