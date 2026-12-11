@@ -1,0 +1,87 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "shell",
+          "style": "plain",
+          "foreground": "#${DIM}",
+          "template": "<#${LINE}>╭─</> {{ .Name }}"
+        },
+        {
+          "type": "root",
+          "style": "plain",
+          "foreground": "#${FG}",
+          "template": "<#${LINE}> │ </><#${BG},#${CRIT}> root </>"
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#${FG}",
+          "properties": { "style": "folder" },
+          "template": "<#${LINE}> │ </>{{ .Path }}"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#${DIM}",
+          "properties": {
+            "fetch_status": true,
+            "fetch_upstream_icon": false,
+            "branch_icon": "",
+            "branch_identical_icon": "",
+            "branch_gone_icon": "",
+            "branch_ahead_icon": "↑",
+            "branch_behind_icon": "↓"
+          },
+          "template": "<#${LINE}> │ </>{{ if or (.Working.Changed) (.Staging.Changed) }}<#${BG},#${FG}> {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} {{ .Staging.String }}{{ end }} </>{{ else }}{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ end }}"
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#${DIM}",
+          "properties": { "threshold": 500 },
+          "template": "<#${LINE}> │ </>{{ .FormattedMs }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "#${DIM}",
+          "template": "{{ .CurrentDate | date \"02/01/06 15:04\" }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#${LINE}",
+          "template": "╰─"
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#${FG}",
+          "foreground_templates": [ "{{ if gt .Code 0 }}#${CRIT}{{ end }}" ],
+          "properties": { "always_enabled": true },
+          "template": "❯ "
+        }
+      ]
+    }
+  ]
+}
