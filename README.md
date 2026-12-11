@@ -10,13 +10,13 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 
 ## Instalar
 
-Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent kitty tmux swayimg galculator
+Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent kitty tmux oh-my-posh swayimg galculator
 adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl`.
 
 ```sh
 cd ~/dotfiles
 theme/render.sh              # gera temas, ícones e cursor a partir da paleta (ver abaixo)
-stow -t ~ hypr kitty tmux waybar mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
+stow -t ~ hypr kitty tmux ohmyposh waybar mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
 mkdir -p ~/.config/systemd/user && stow --no-folding -t ~ systemd   # o systemd não lê drop-ins em pasta-link
 systemctl --user daemon-reload
 fc-cache -f
@@ -25,6 +25,8 @@ gsettings set org.gnome.desktop.interface icon-theme 'System6'
 gsettings set org.gnome.desktop.interface cursor-theme 'System6-cursor'
 hyprctl reload               # e relogue: variáveis de ambiente (Qt, cursor, GPU) só valem no login
 ```
+
+O prompt usa o tema `system6` do oh-my-posh: no `~/.zshrc`, `eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/themes/system6.json)"`.
 
 O `render.sh` também grava `Theme=System6` no `kdeglobals` e ajusta o visor do galculator (apps que reescrevem a
 própria config, por isso esses arquivos não são versionados).
