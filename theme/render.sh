@@ -17,6 +17,7 @@ done
 
 python3 ./gen-kvantum.py || true # recolore o KvFlat do pacote kvantum; não falha o render se não estiver instalado
 python3 ./gen-icons.py || true # ícones monocromáticos em ~/.local/share/icons (derivados do breeze-dark; não versionados)
+python3 ./gen-cursor.py || true # cursor System6-cursor (seta sem perna + luva) em ~/.local/share/icons; não versionado
 
 # apps KDE (Dolphin) escolhem o tema de ícones pelo kdeglobals, que o KDE reescreve: não é versionado
 command -v kwriteconfig6 >/dev/null && kwriteconfig6 --file kdeglobals --group Icons --key Theme System6
