@@ -15,6 +15,8 @@ find templates -name '*.tmpl' | while read -r t; do
     echo "gerado: ${out#../}"
 done
 
+python3 ./gen-kvantum.py || true # recolore o KvFlat do pacote kvantum; não falha o render se não estiver instalado
+
 # galculator reescreve a própria config ao sair, então ela não é versionada:
 # só as cores/fontes do visor são ajustadas aqui (criando a config se ainda não existir).
 g="${XDG_CONFIG_HOME:-$HOME/.config}/galculator/galculator.conf"
