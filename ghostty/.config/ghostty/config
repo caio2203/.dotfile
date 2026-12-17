@@ -1,0 +1,16 @@
+# Cores e fonte vêm de theme.conf (gerado por theme/render.sh a partir de palette.env)
+config-file = theme.conf
+
+# System 6: cursor em bloco fixo, margem interna de 8px, sem som
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+window-padding-x = 8
+window-padding-y = 8
+bell-features = no-audio
+
+# Zoom igual ao kitty (ctrl+shift, passo de 2pt)
+keybind = ctrl+shift+equal=increase_font_size:2
+keybind = ctrl+shift+plus=increase_font_size:2
+keybind = ctrl+shift+minus=decrease_font_size:2
+keybind = ctrl+shift+backspace=reset_font_size
