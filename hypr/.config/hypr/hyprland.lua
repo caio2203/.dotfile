@@ -73,7 +73,7 @@ local EXTERNAL = "HDMI-A-2"
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 -- Externo (AOC 24G4) é o principal: fica em 0x0
-hl.monitor({ output = EXTERNAL, mode = "1920x1080@180", position = "0x0", scale = 1 })
+hl.monitor({ output = EXTERNAL, mode = "1920x1080@180", position = "0x0", scale = 1,  cm = "srgb", supports_hdr = -1 })
 
 -- nota: o painel interno só expõe 165Hz e 60Hz (sem 144). Para tentar 144 forçado, troque para "1920x1080@144" e teste.
 local function internal_on()
@@ -145,7 +145,7 @@ hl.config({ cursor = { default_monitor = EXTERNAL } })
 ---------------------
 
 -- Set programs that you use
-local terminal    = "kitty"
+local terminal    = "ghostty"
 local fileManager = "dolphin"
 local menu        = "rofi -show drun"
 

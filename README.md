@@ -10,14 +10,15 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 
 ## Instalar
 
-Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent kitty tmux oh-my-posh swayimg galculator
+Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent ghostty tmux oh-my-posh swayimg galculator
 adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl`.
 
 ```sh
 cd ~/dotfiles
 theme/render.sh              # gera temas, ícones e cursor a partir da paleta (ver abaixo)
-stow -t ~ hypr kitty tmux ohmyposh waybar mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
+stow -t ~ hypr ghostty tmux ohmyposh waybar mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
 mkdir -p ~/.config/systemd/user && stow --no-folding -t ~ systemd   # o systemd não lê drop-ins em pasta-link
+sudo install -Dm644 system/etc/systemd/logind.conf.d/lid.conf /etc/systemd/logind.conf.d/lid.conf && sudo systemctl kill -s HUP systemd-logind   # tampa fechada não suspende
 systemctl --user daemon-reload
 fc-cache -f
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
