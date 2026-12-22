@@ -63,7 +63,13 @@ brilho mostram um OSD (`hypr/scripts/osd.sh`) no relógio.
 
 As configs antigas continuam instaladas como reserva. `qs kill` encerra o Quickshell e a Waybar, o hyprpaper e o
 hyprpolkitagent abrem no lugar; o mako volta na próxima notificação e os atalhos passam a usar o rofi. Para retornar:
-`pkill -x waybar; pkill -x mako; pkill -x hyprpaper; systemctl --user stop hyprpolkitagent; qs -d`.
+`hyprctl dispatch 'hl.dsp.exec_cmd("~/.config/hypr/scripts/casca.sh")'`.
+
+### Bloqueio
+
+`Super+L` e a suspensão passam pelo hypridle, que chama `hypr/scripts/lock.sh`: bloqueia pelo Quickshell (`Lock.qml`) e, se
+ele não confirmar em 2 s, pelo hyprlock. O hypridle continua porque segura a suspensão até a tela estar bloqueada, mesmo com o
+Quickshell fora do ar.
 
 ## Gerado e não versionado
 

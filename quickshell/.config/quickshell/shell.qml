@@ -1,4 +1,4 @@
-// Casca do desktop: papel de parede, barra, relógio, música, notificações, menus, controles e pedido de senha num processo só.
+// Casca do desktop: papel de parede, barra, relógio, música, notificações, menus, controles, pedido de senha e bloqueio num processo só.
 // Cores e fonte em Theme.qml (gerado da paleta). Doc: https://quickshell.org/docs
 import QtQuick
 import Quickshell
@@ -12,4 +12,5 @@ ShellRoot {
     Menus {}
     Controls {}
     Polkit {}
+    Lock {}
 }
