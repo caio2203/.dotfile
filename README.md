@@ -21,7 +21,7 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 ## Instalar
 
 Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent ghostty tmux oh-my-posh swayimg galculator
-adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell fastfetch` (`quickshell` vem do COPR `lionheartp/Hyprland`).
+adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell fastfetch kitty-kitten` (`kitty-kitten` anima o logo do fastfetch; `quickshell` vem do COPR `lionheartp/Hyprland`).
 
 ```sh
 cd ~/dotfiles
