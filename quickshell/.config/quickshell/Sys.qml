@@ -10,6 +10,27 @@ import Quickshell.Services.Pipewire
 Singleton {
     id: root
 
+    // monitor principal = o externo; sem ele, a tela interna
+    readonly property var mainScreen: Quickshell.screens.find(s => !s.name.startsWith("eDP")) ?? Quickshell.screens[0] ?? null
+    property real workspacesWidth: 0 // largura da caixa de workspaces no monitor principal
+
+    // ---- OSD: hypr/scripts/osd.sh chama qs ipc call ilha osd <texto> <0-100> <normal|critical>
+    property bool osd: false
+    property string osdText: ""
+    property int osdValue: 0
+    property bool osdCritical: false
+    IpcHandler {
+        target: "ilha"
+        function osd(text: string, value: int, urgency: string): void {
+            root.osdText = text;
+            root.osdValue = Math.max(0, Math.min(100, value));
+            root.osdCritical = urgency === "critical";
+            root.osd = true;
+            osdTimer.restart();
+        }
+    }
+    Timer { id: osdTimer; interval: 1200; onTriggered: root.osd = false }
+
     property var controlsScreen: null // tela onde o painel está aberto; null = fechado
 
     // ---- notificações: popups somem, o histórico fica em server.trackedNotifications

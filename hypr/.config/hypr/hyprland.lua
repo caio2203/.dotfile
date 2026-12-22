@@ -161,7 +161,7 @@ local menu        = "qs ipc call menu aplicativos || rofi -show drun" -- rofi é
 --
 hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")
-    -- barra, ilha, notificações, menus e controles (~/.config/quickshell); se o qs sair, a Waybar assume (e o mako volta sozinho via D-Bus)
+    -- barra, relógio, música, notificações, menus e controles (~/.config/quickshell); se o qs sair, a Waybar assume (e o mako volta sozinho via D-Bus)
     hl.exec_cmd("pkill -x mako; qs; waybar")
     hl.exec_cmd("hypridle") -- bloqueio por inatividade e antes de suspender (hypridle.conf)
     hl.exec_cmd("systemctl --user start hyprpolkitagent") -- pedidos de senha de apps gráficos

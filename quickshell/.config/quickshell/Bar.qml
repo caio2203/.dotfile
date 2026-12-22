@@ -1,6 +1,6 @@
-// Barra em "ilhas": workspaces à esquerda; medidores (clique abre os controles) e relógio à direita.
+// Barra em "ilhas": workspaces à esquerda e medidores à direita (clique abre os controles).
+// Música (Music.qml) e relógio (Clock.qml) são janelas próprias, desenhadas por cima.
 import QtQuick
-import QtQuick.Controls.Basic as C
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Services.UPower
@@ -17,7 +17,8 @@ PanelWindow {
     implicitHeight: 24 // caixa de 21 + sombra de 3
     color: "transparent"
 
-    SystemClock { id: clock; precision: SystemClock.Minutes }
+    // a caixa da música começa onde esta termina
+    Binding { target: Sys; property: "workspacesWidth"; value: workspaces.width + 2; when: bar.screen === Sys.mainScreen }
 
     Box {
         width: workspaces.width + 2; height: 21
@@ -45,8 +46,8 @@ PanelWindow {
 
     Box {
         id: stats
-        anchors.right: time.left
-        anchors.rightMargin: 11
+        anchors.right: parent.right
+        anchors.rightMargin: 3 // espaço da sombra
         width: row.implicitWidth + 26; height: 21
         color: statsArea.containsMouse ? Theme.line : Theme.bg
 
@@ -72,62 +73,5 @@ PanelWindow {
             }
         }
         MouseArea { id: statsArea; anchors.fill: parent; hoverEnabled: true; onClicked: Sys.controlsScreen = bar.screen }
-    }
-
-    Box {
-        id: time
-        anchors.right: parent.right
-        anchors.rightMargin: 3
-        width: date.implicitWidth + 18; height: 21
-        Label {
-            id: date
-            anchors.centerIn: parent
-            text: clock.date.toLocaleString(Qt.locale("pt_BR"), "ddd, dd MMM  HH:mm").replace(/\./g, "")
-        }
-        MouseArea { id: dateArea; anchors.fill: parent; hoverEnabled: true }
-    }
-
-    // calendário ao passar o mouse no relógio
-    PopupWindow {
-        visible: dateArea.containsMouse
-        anchor.item: time
-        anchor.rect.x: time.width - width + 3
-        anchor.rect.y: 29
-        implicitWidth: 199; implicitHeight: 173
-        color: "transparent"
-        Box {
-            width: 196; height: 170
-            Label {
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: 6
-                text: clock.date.toLocaleString(Qt.locale("pt_BR"), "MMMM yyyy")
-            }
-            C.DayOfWeekRow {
-                x: 8; y: 24
-                width: 180; height: 18
-                locale: Qt.locale("pt_BR")
-                delegate: Label {
-                    required property string narrowName
-                    text: narrowName; color: Theme.dim
-                    horizontalAlignment: Text.AlignHCenter
-                }
-            }
-            C.MonthGrid {
-                x: 8; y: 42
-                width: 180; height: 122
-                locale: Qt.locale("pt_BR")
-                month: clock.date.getMonth(); year: clock.date.getFullYear()
-                delegate: Rectangle {
-                    required property var model
-                    readonly property bool today: model.day === clock.date.getDate() && model.month === clock.date.getMonth()
-                    color: today ? Theme.fg : Theme.bg
-                    Label {
-                        anchors.centerIn: parent
-                        text: parent.model.day
-                        color: parent.today ? Theme.bg : parent.model.month === clock.date.getMonth() ? Theme.fg : Theme.line
-                    }
-                }
-            }
-        }
     }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Teclas de volume, microfone e brilho + OSD (notificação do mako com barra de progresso).
 # Uso: osd.sh vol-up|vol-down|vol-mute|mic-mute|bri-up|bri-down
-# Quem mostra é a ilha do Quickshell; se ela não estiver rodando, cai no mako (seção [app-name=osd], theme/templates/mako).
+# Quem mostra é o relógio do Quickshell; se ele não estiver rodando, cai no mako (seção [app-name=osd], theme/templates/mako).
 # Cada tecla substitui o OSD anterior.
 id_file="${XDG_RUNTIME_DIR:-/tmp}/osd-id"
 

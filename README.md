@@ -42,14 +42,15 @@ disso, a Intel. A decisão é tomada no login: para voltar à Intel, desconecte 
 
 `Super+R` launcher, `Super+L` bloqueia, `Super+M` menu de energia, `Super+Shift+S` captura de tela, `Super+T` terminal,
 `Super+E` arquivos, `Super+1..4` workspaces (a tela interna fica com o 5 quando há HDMI). Teclas de volume, microfone e
-brilho mostram um OSD (`hypr/scripts/osd.sh`) na ilha central.
+brilho mostram um OSD (`hypr/scripts/osd.sh`) no relógio.
 
 ## Quickshell
 
 `quickshell/` é a casca do desktop, num processo só:
 
-- barra (`Bar.qml`): workspaces, medidores e relógio (calendário ao passar o mouse);
-- ilha central (`Island.qml`): hora, música do Spotify e OSD. Clique abre a janela com capa e controles; botão direito alterna música e hora;
+- barra (`Bar.qml`): workspaces à esquerda e medidores à direita;
+- relógio (`Clock.qml`): data e hora no centro, com calendário ao passar o mouse; vira OSD de volume e brilho;
+- música (`Music.qml`): Spotify ao lado dos workspaces; clique abre a janela com capa e controles;
 - notificações (`Popups.qml`): clique executa a ação, botão direito descarta; o histórico fica no painel de controles;
 - menus (`Menus.qml`): aplicativos (`Super+R`) e energia (`Super+M`);
 - painel de controles (`Controls.qml`): som, Bluetooth, rede, desempenho e histórico. Abre no clique dos medidores ou com
