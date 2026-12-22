@@ -2,6 +2,16 @@
 
 Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 
+![Área de trabalho: papel de parede em ASCII, barra e caixa de música](screenshots/desktop.png)
+
+![Ghostty com fastfetch, Dolphin e calculadora](screenshots/janelas.png)
+
+| Aplicativos | Controles |
+|---|---|
+| ![Menu de aplicativos](screenshots/launcher.png) | ![Painel de som, Bluetooth, rede e desempenho](screenshots/controles.png) |
+| **Neovim** | **Bloqueio** |
+| ![Neovim com o tema do sistema](screenshots/nvim.png) | ![Tela de bloqueio](screenshots/bloqueio.png) |
+
 ## Estrutura
 
 - `hypr/`, `kitty/`, ...: pacotes do GNU Stow (espelham a home).
