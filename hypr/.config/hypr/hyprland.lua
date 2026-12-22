@@ -160,11 +160,10 @@ local menu        = "qs ipc call menu aplicativos || rofi -show drun" -- rofi é
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("hyprpaper")
-    -- barra, relógio, música, notificações, menus e controles (~/.config/quickshell); se o qs sair, a Waybar assume (e o mako volta sozinho via D-Bus)
-    hl.exec_cmd("pkill -x mako; qs; waybar")
+    -- papel de parede, barra, relógio, música, notificações, menus, controles e pedido de senha (~/.config/quickshell).
+    -- Se o qs sair, os antigos assumem (o mako volta sozinho via D-Bus)
+    hl.exec_cmd("pkill -x mako; qs; systemctl --user start hyprpolkitagent; hyprpaper & waybar")
     hl.exec_cmd("hypridle") -- bloqueio por inatividade e antes de suspender (hypridle.conf)
-    hl.exec_cmd("systemctl --user start hyprpolkitagent") -- pedidos de senha de apps gráficos
 end)
 
 -- hl.on("hyprland.start", function ()

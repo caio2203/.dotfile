@@ -52,14 +52,16 @@ brilho mostram um OSD (`hypr/scripts/osd.sh`) no relógio.
 - relógio (`Clock.qml`): data e hora no centro, com calendário ao passar o mouse; vira OSD de volume e brilho;
 - música (`Music.qml`): Spotify ao lado dos workspaces; clique abre a janela com capa e controles;
 - notificações (`Popups.qml`): clique executa a ação, botão direito descarta; o histórico fica no painel de controles;
-- menus (`Menus.qml`): aplicativos (`Super+R`) e energia (`Super+M`);
+- menus (`Menus.qml`): aplicativos (`Super+R`), energia (`Super+M`) e captura de tela (`Super+Shift+S`);
+- papel de parede (`Wallpaper.qml`) e pedido de senha de administrador (`Polkit.qml`);
 - painel de controles (`Controls.qml`): som, Bluetooth, rede, desempenho e histórico. Abre no clique dos medidores ou com
   `qs ipc call controles alternar`. "Mais" abre o aplicativo completo (`pavucontrol`, `blueman-manager`, `nm-connection-editor`).
 
-### Voltar para Waybar, mako e rofi
+### Voltar para Waybar, mako, rofi, hyprpaper e hyprpolkitagent
 
-As configs antigas continuam instaladas como reserva. `qs kill` encerra o Quickshell e a Waybar abre no lugar; o mako volta na
-próxima notificação e os atalhos passam a usar o rofi. Para retornar: `pkill -x waybar; pkill -x mako; qs -d`.
+As configs antigas continuam instaladas como reserva. `qs kill` encerra o Quickshell e a Waybar, o hyprpaper e o
+hyprpolkitagent abrem no lugar; o mako volta na próxima notificação e os atalhos passam a usar o rofi. Para retornar:
+`pkill -x waybar; pkill -x mako; pkill -x hyprpaper; systemctl --user stop hyprpolkitagent; qs -d`.
 
 ## Gerado e não versionado
 

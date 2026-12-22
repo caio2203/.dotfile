@@ -7,9 +7,15 @@ dir="$(xdg-user-dir PICTURES)/Capturas de tela"
 mkdir -p "$dir"
 file="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
 
-# menu no estilo do launcher (rofi): só o título e a lista, sem campo de busca
-choice=$(printf '%s\n' "Recorte" "Janela" "Monitor" "Todas as telas" |
-    rofi -dmenu -no-custom -i -theme-str 'textbox-title { str: "Captura de tela"; } inputbar { enabled: false; } listview { lines: 4; padding: 8px; } window { width: 300px; }') || exit 0
+# menu: o do Quickshell chama este script de novo com o modo escolhido; sem ele, um igual no rofi
+if [[ -n $1 ]]; then
+    choice=$1
+elif qs ipc call menu captura > /dev/null 2>&1; then
+    exit 0
+else
+    choice=$(printf '%s\n' "Recorte" "Janela" "Monitor" "Todas as telas" |
+        rofi -dmenu -no-custom -i -theme-str 'textbox-title { str: "Captura de tela"; } inputbar { enabled: false; } listview { lines: 4; padding: 8px; } window { width: 300px; }') || exit 0
+fi
 sleep 0.3 # deixa o menu sumir antes de capturar
 
 # seleção do slurp: fora da área escurecido, contorno de 1px na cor do texto, medidas em ChicagoFLF

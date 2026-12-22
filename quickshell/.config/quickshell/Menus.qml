@@ -1,4 +1,4 @@
-// Launcher (Super+R) e menu de energia (Super+M), abertos por: qs ipc call menu aplicativos|energia
+// Launcher (Super+R), energia (Super+M) e captura (Super+Shift+S), abertos por: qs ipc call menu aplicativos|energia|captura
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -7,7 +7,7 @@ import Quickshell.Wayland
 
 PanelWindow {
     id: win
-    property string mode: "" // "", apps, power, confirm
+    property string mode: "" // "", apps, power, confirm, capture
     property string pending: "" // ação de energia esperando confirmação
     readonly property bool apps: mode === "apps"
 
@@ -23,6 +23,7 @@ PanelWindow {
     readonly property var items: {
         if (mode === "power") return ["Bloquear", "Suspender", "Sair", "Reiniciar", "Desligar"].map(n => ({ name: n }));
         if (mode === "confirm") return [{ name: "Cancelar" }, { name: pending }]; // Enter sem querer não faz nada
+        if (mode === "capture") return ["Recorte", "Janela", "Monitor", "Todas as telas"].map(n => ({ name: n }));
         if (mode !== "apps") return [];
         const q = plain(input.text.trim()), uses = a => usage.count[a.id] ?? 0;
         const rank = a => plain(a.name).startsWith(q) ? 0 : plain(a.name).includes(q) ? 1 : 2;
@@ -43,6 +44,8 @@ PanelWindow {
             pending = item.name;
             mode = "confirm";
             return;
+        } else if (mode === "capture") {
+            Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/screenshot.sh", item.name]);
         } else if (item.name !== "Cancelar") {
             // com argumento, o script executa direto (o menu e a confirmação já foram aqui)
             Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/powermenu.sh", item.name]);
@@ -61,6 +64,7 @@ PanelWindow {
     IpcHandler {
         target: "menu"
         function aplicativos(): void { win.apps ? win.mode = "" : win.show("apps") }
+        function captura(): void { win.mode === "capture" ? win.mode = "" : win.show("capture") }
         function energia(): void { win.mode === "power" ? win.mode = "" : win.show("power") }
     }
 
@@ -83,7 +87,7 @@ PanelWindow {
         Label {
             anchors.horizontalCenter: parent.horizontalCenter
             y: 4
-            text: win.apps ? "Aplicativos" : win.mode === "power" ? "Energia"
+            text: win.apps ? "Aplicativos" : win.mode === "power" ? "Energia" : win.mode === "capture" ? "Captura de tela"
                 : ({ Sair: "Encerrar a sessão?", Reiniciar: "Reiniciar o computador?", Desligar: "Desligar o computador?" })[win.pending] ?? ""
         }
         Rectangle { y: 21; width: parent.width; height: 1; color: Theme.fg }
