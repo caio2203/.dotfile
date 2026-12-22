@@ -11,7 +11,7 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 ## Instalar
 
 Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent ghostty tmux oh-my-posh swayimg galculator
-adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell pavucontrol blueman nm-connection-editor` (`quickshell` vem do COPR `lionheartp/Hyprland`).
+adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell` (`quickshell` vem do COPR `lionheartp/Hyprland`).
 
 ```sh
 cd ~/dotfiles
@@ -55,7 +55,9 @@ brilho mostram um OSD (`hypr/scripts/osd.sh`) no relógio.
 - menus (`Menus.qml`): aplicativos (`Super+R`), energia (`Super+M`) e captura de tela (`Super+Shift+S`);
 - papel de parede (`Wallpaper.qml`) e pedido de senha de administrador (`Polkit.qml`);
 - painel de controles (`Controls.qml`): som, Bluetooth, rede, desempenho e histórico. Abre no clique dos medidores ou com
-  `qs ipc call controles alternar`. "Mais" abre o aplicativo completo (`pavucontrol`, `blueman-manager`, `nm-connection-editor`).
+  `qs ipc call controles alternar`. "Perfis" mostra os perfis de cada placa de som (via `pw-dump` e `wpctl`); botão direito
+  num aparelho ou rede salva oferece esquecer. Códigos e PINs de pareamento passam pelo `bluetoothctl` (`BtAgent.qml`).
+  VPN, IP fixo e Wi-Fi corporativo ficam no `nmcli`.
 
 ### Voltar para Waybar, mako, rofi, hyprpaper e hyprpolkitagent
 
