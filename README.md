@@ -11,12 +11,12 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 ## Instalar
 
 Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent ghostty tmux oh-my-posh swayimg galculator
-adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell` (`quickshell` vem do COPR `lionheartp/Hyprland`).
+adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell fastfetch` (`quickshell` vem do COPR `lionheartp/Hyprland`).
 
 ```sh
 cd ~/dotfiles
 theme/render.sh              # gera temas, ícones e cursor a partir da paleta (ver abaixo)
-stow -t ~ hypr ghostty tmux ohmyposh waybar quickshell mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
+stow -t ~ hypr ghostty tmux ohmyposh waybar quickshell mako rofi gtk swayimg kvantum qt6ct fonts fontconfig fastfetch
 mkdir -p ~/.config/systemd/user && stow --no-folding -t ~ systemd   # o systemd não lê drop-ins em pasta-link
 sudo install -Dm644 system/etc/systemd/logind.conf.d/lid.conf /etc/systemd/logind.conf.d/lid.conf && sudo systemctl kill -s HUP systemd-logind   # tampa fechada não suspende
 sudo install -Dm644 system/etc/udev/rules.d/90-teclado-acorda.rules /etc/udev/rules.d/90-teclado-acorda.rules && sudo udevadm control --reload   # teclado do notebook acorda da suspensão
