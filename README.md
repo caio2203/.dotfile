@@ -11,12 +11,12 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 ## Instalar
 
 Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent ghostty tmux oh-my-posh swayimg galculator
-adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl`.
+adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell` (`quickshell` vem do COPR `lionheartp/Hyprland`).
 
 ```sh
 cd ~/dotfiles
 theme/render.sh              # gera temas, ícones e cursor a partir da paleta (ver abaixo)
-stow -t ~ hypr ghostty tmux ohmyposh waybar mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
+stow -t ~ hypr ghostty tmux ohmyposh waybar quickshell mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
 mkdir -p ~/.config/systemd/user && stow --no-folding -t ~ systemd   # o systemd não lê drop-ins em pasta-link
 sudo install -Dm644 system/etc/systemd/logind.conf.d/lid.conf /etc/systemd/logind.conf.d/lid.conf && sudo systemctl kill -s HUP systemd-logind   # tampa fechada não suspende
 systemctl --user daemon-reload
@@ -42,7 +42,12 @@ disso, a Intel. A decisão é tomada no login: para voltar à Intel, desconecte 
 
 `Super+R` launcher, `Super+L` bloqueia, `Super+M` menu de energia, `Super+Shift+S` captura de tela, `Super+T` terminal,
 `Super+E` arquivos, `Super+1..4` workspaces (a tela interna fica com o 5 quando há HDMI). Teclas de volume, microfone e
-brilho mostram um OSD (`hypr/scripts/osd.sh`).
+brilho mostram um OSD (`hypr/scripts/osd.sh`) na ilha central.
+
+## Ilha central
+
+`quickshell/` desenha a caixa no centro da barra: hora, música do Spotify (clique abre a janela com capa e controles) e OSD.
+Sem ela rodando, o OSD volta para o mako.
 
 ## Gerado e não versionado
 

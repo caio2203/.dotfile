@@ -162,6 +162,7 @@ local menu        = "rofi -show drun"
 hl.on("hyprland.start", function ()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("waybar")
+    hl.exec_cmd("qs") -- ilha central: hora, música e OSD (~/.config/quickshell)
     hl.exec_cmd("hypridle") -- bloqueio por inatividade e antes de suspender (hypridle.conf)
     hl.exec_cmd("systemctl --user start hyprpolkitagent") -- pedidos de senha de apps gráficos
 end)
