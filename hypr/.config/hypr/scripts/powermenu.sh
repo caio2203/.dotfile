@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Menu de energia (Super+M), no estilo do launcher (rofi). Reiniciar, desligar e sair pedem confirmação,
+# Menu de energia (Super+M): abre o do Quickshell ou, sem ele, um igual no rofi. Uso: powermenu.sh [ação]
+# Reiniciar, desligar e sair pedem confirmação,
 # com "Cancelar" como primeira opção (Enter sem querer não faz nada).
 
 menu() { # $1 = título, $2 = nº de linhas; as opções vêm do stdin
@@ -10,7 +11,14 @@ confirm() { # $1 = pergunta, $2 = rótulo da ação
     [[ $(printf '%s\n' "Cancelar" "$2" | menu "$1" 2) == "$2" ]]
 }
 
-choice=$(printf '%s\n' "Bloquear" "Suspender" "Sair" "Reiniciar" "Desligar" | menu "Energia" 5) || exit 0
+if [[ -n $1 ]]; then # chamado pelo menu do Quickshell, que já pediu a confirmação
+    choice=$1
+    confirm() { true; }
+elif qs ipc call menu energia > /dev/null 2>&1; then
+    exit 0
+else # reserva: rofi
+    choice=$(printf '%s\n' "Bloquear" "Suspender" "Sair" "Reiniciar" "Desligar" | menu "Energia" 5) || exit 0
+fi
 
 # Sair/reiniciar/desligar passam pelo hyprshutdown: ele fecha os apps com calma, sai do Hyprland e só então roda o
 # comando final. Sem ele, os programas perdem o compositor de repente e travam (portais, hyprpaper), e o systemd

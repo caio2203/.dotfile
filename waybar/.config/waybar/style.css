@@ -18,6 +18,7 @@ window#waybar {
 
 /* ilhas: 3px de margem embaixo/direita dão espaço à sombra; +8px entre ilhas (= gaps_out) */
 #workspaces,
+#mpris,
 #stats,
 #clock {
     background: #000000;
@@ -38,6 +39,8 @@ window#waybar {
 #workspaces button:hover { background: #4a4a4a; }
 #workspaces button.active { background: #e6e6e6; color: #000000; } /* seleção por inversão */
 #workspaces button.urgent { color: #ff5f5f; }
+
+#mpris.paused { color: #8a8a8a; }
 
 #memory, #cpu, #custom-gpu, #wireplumber, #network, #battery { padding: 0 5px; }
 

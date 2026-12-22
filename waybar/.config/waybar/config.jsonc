@@ -8,11 +8,21 @@
     "margin-right": 8, // = gaps_out do Hyprland
     "spacing": 0,
 
-    "modules-left": ["hyprland/workspaces"],
+    "modules-left": ["hyprland/workspaces", "mpris"],
     "modules-right": ["group/stats", "clock"],
 
     "hyprland/workspaces": {
         "format": "{id}"
+    },
+
+    // Só o Spotify; some quando nada toca
+    "mpris": {
+        "player": "spotify",
+        "format": "▶ {artist} — {title}",
+        "format-paused": "II {artist} — {title}",
+        "format-stopped": "",
+        "dynamic-len": 40,
+        "tooltip-format": "{artist} — {title}\n{album}"
     },
 
     "group/stats": {

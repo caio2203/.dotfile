@@ -11,7 +11,7 @@ Rice do Hyprland no estilo Macintosh System 6 invertido (escuro).
 ## Instalar
 
 Pacotes (Fedora): `hyprland waybar mako rofi hyprlock hypridle hyprpaper hyprpolkitagent ghostty tmux oh-my-posh swayimg galculator
-adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell` (`quickshell` vem do COPR `lionheartp/Hyprland`).
+adw-gtk3-theme qt6ct kvantum breeze-icon-theme slurp grim hyprpicker wl-clipboard brightnessctl playerctl quickshell pavucontrol blueman nm-connection-editor` (`quickshell` vem do COPR `lionheartp/Hyprland`).
 
 ```sh
 cd ~/dotfiles
@@ -44,10 +44,21 @@ disso, a Intel. A decisão é tomada no login: para voltar à Intel, desconecte 
 `Super+E` arquivos, `Super+1..4` workspaces (a tela interna fica com o 5 quando há HDMI). Teclas de volume, microfone e
 brilho mostram um OSD (`hypr/scripts/osd.sh`) na ilha central.
 
-## Ilha central
+## Quickshell
 
-`quickshell/` desenha a caixa no centro da barra: hora, música do Spotify (clique abre a janela com capa e controles; botão direito alterna música e hora) e OSD.
-Sem ela rodando, o OSD volta para o mako.
+`quickshell/` é a casca do desktop, num processo só:
+
+- barra (`Bar.qml`): workspaces, medidores e relógio (calendário ao passar o mouse);
+- ilha central (`Island.qml`): hora, música do Spotify e OSD. Clique abre a janela com capa e controles; botão direito alterna música e hora;
+- notificações (`Popups.qml`): clique executa a ação, botão direito descarta; o histórico fica no painel de controles;
+- menus (`Menus.qml`): aplicativos (`Super+R`) e energia (`Super+M`);
+- painel de controles (`Controls.qml`): som, Bluetooth, rede, desempenho e histórico. Abre no clique dos medidores ou com
+  `qs ipc call controles alternar`. "Mais" abre o aplicativo completo (`pavucontrol`, `blueman-manager`, `nm-connection-editor`).
+
+### Voltar para Waybar, mako e rofi
+
+As configs antigas continuam instaladas como reserva. `qs kill` encerra o Quickshell e a Waybar abre no lugar; o mako volta na
+próxima notificação e os atalhos passam a usar o rofi. Para retornar: `pkill -x waybar; pkill -x mako; qs -d`.
 
 ## Gerado e não versionado
 
