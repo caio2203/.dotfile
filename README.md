@@ -19,6 +19,7 @@ theme/render.sh              # gera temas, ícones e cursor a partir da paleta (
 stow -t ~ hypr ghostty tmux ohmyposh waybar quickshell mako rofi gtk swayimg kvantum qt6ct fonts fontconfig
 mkdir -p ~/.config/systemd/user && stow --no-folding -t ~ systemd   # o systemd não lê drop-ins em pasta-link
 sudo install -Dm644 system/etc/systemd/logind.conf.d/lid.conf /etc/systemd/logind.conf.d/lid.conf && sudo systemctl kill -s HUP systemd-logind   # tampa fechada não suspende
+sudo install -Dm644 system/etc/udev/rules.d/90-teclado-acorda.rules /etc/udev/rules.d/90-teclado-acorda.rules && sudo udevadm control --reload   # teclado do notebook acorda da suspensão
 systemctl --user daemon-reload
 fc-cache -f
 gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'

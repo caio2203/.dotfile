@@ -1,0 +1,2 @@
+# O teclado do notebook acorda da suspensão (o Linux deixa desligado por padrão)
+ACTION=="add", SUBSYSTEM=="serio", ATTR{description}=="i8042 KBD port", ATTR{power/wakeup}="enabled"
