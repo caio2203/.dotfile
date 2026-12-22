@@ -16,19 +16,24 @@ else
     choice=$(printf '%s\n' "Recorte" "Janela" "Monitor" "Todas as telas" |
         rofi -dmenu -no-custom -i -theme-str 'textbox-title { str: "Captura de tela"; } inputbar { enabled: false; } listview { lines: 4; padding: 8px; } window { width: 300px; }') || exit 0
 fi
-sleep 0.3 # deixa o menu sumir antes de capturar
+# Com a NVIDIA o Hyprland desenha o cursor na própria imagem da tela e o grim o captura junto: esconde até capturar
+cursor_hidden() { hyprctl dispatch "function() hl.config({ cursor = { invisible = $1 } }) end" > /dev/null; }
+trap 'cursor_hidden false' EXIT
+cursor_hidden true
+sleep 0.3 # deixa o menu e o cursor sumirem antes de capturar
 
 # seleção do slurp: fora da área escurecido, contorno de 1px na cor do texto, medidas em ChicagoFLF
 slurp_opts=(-b "#00000099" -c "#e6e6e6ff" -s "#00000000" -B "#e6e6e633" -w 1 -F "ChicagoFLF")
 
-# Captura tudo ANTES de congelar: o grim não inclui o cursor, e a mira do hyprpicker fica de fora
+# Captura tudo ANTES de congelar: a mira do hyprpicker fica de fora
 full=$(mktemp --suffix=.png)
 grim "$full" || exit 1
+cursor_hidden false # a mira precisa aparecer para escolher a área
 
 # Congela a tela enquanto escolhe a área (como no Windows)
 hyprpicker -r -z &
 freeze=$!
-trap 'kill $freeze 2>/dev/null; rm -f "$full"' EXIT
+trap 'cursor_hidden false; kill $freeze 2>/dev/null; rm -f "$full"' EXIT
 sleep 0.1
 
 case "$choice" in
