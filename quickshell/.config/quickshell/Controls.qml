@@ -25,6 +25,24 @@ PanelWindow {
     function close() { Sys.controlsScreen = null }
     function open(cmd) { Quickshell.execDetached(cmd); close() }
 
+    // o Quickshell não liga adaptador bloqueado pelo rfkill: desbloqueia e tenta até ele aceitar (o USB pode reconectar)
+    function toggleBluetooth() {
+        if (bt?.enabled) { bt.enabled = false; return; }
+        Quickshell.execDetached(["rfkill", "unblock", "bluetooth"]);
+        btRetry.tries = 0;
+        btRetry.start();
+    }
+    Timer {
+        id: btRetry
+        property int tries: 0
+        interval: 500
+        repeat: true
+        onTriggered: {
+            if (win.bt?.enabled || ++tries > 12) stop();
+            else if (win.bt && win.bt.state !== BluetoothAdapterState.Blocked) win.bt.enabled = true;
+        }
+    }
+
     IpcHandler {
         target: "controles"
         function alternar(): void {
@@ -194,10 +212,9 @@ PanelWindow {
                         onClicked: win.bt.discovering = !win.bt.discovering
                     }
                     Key {
-                        text: win.bt?.enabled ? "Ligado" : "Desl."
-                        enabled: win.bt !== null
+                        text: win.bt?.enabled ? "Ligado" : btRetry.running ? "..." : "Desl."
                         selected: win.bt?.enabled ?? false
-                        onClicked: win.bt.enabled = !win.bt.enabled
+                        onClicked: win.toggleBluetooth()
                     }
                     Key { text: "Mais"; onClicked: win.open(["blueman-manager"]) }
                 }
