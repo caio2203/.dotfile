@@ -17,6 +17,8 @@ PanelWindow {
         p.dbusName.endsWith(".spotify") && p.playbackState !== MprisPlaybackState.Stopped) ?? null
     property bool open: false
     readonly property bool expanded: open && player !== null
+    property bool preferClock: false // botão direito alterna música e hora
+    readonly property bool showMusic: player !== null && !preferClock
     readonly property bool fullscreen: Hyprland.monitorFor(screen)?.activeWorkspace?.hasFullscreen ?? false
 
     property bool osd: false
@@ -130,7 +132,11 @@ PanelWindow {
         MouseArea {
             anchors.fill: parent
             enabled: win.player !== null && !win.expanded
-            onClicked: win.open = true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            onClicked: mouse => {
+                if (mouse.button === Qt.RightButton) win.preferClock = !win.preferClock;
+                else win.open = true;
+            }
         }
 
         // fechada: OSD, música ou hora
@@ -154,13 +160,13 @@ PanelWindow {
             }
 
             Label {
-                visible: !win.osd && win.player !== null
+                visible: !win.osd && win.showMusic
                 width: Math.min(implicitWidth, 300)
                 text: win.player ? (win.player.isPlaying ? "▶ " : "II ") + win.player.trackArtist + " — " + win.player.trackTitle : ""
                 color: win.player?.isPlaying ? Theme.fg : Theme.dim
             }
             Label {
-                visible: !win.osd && win.player !== null
+                visible: !win.osd && win.showMusic
                 width: Math.max(36, implicitWidth) // fixa: os dígitos variam de largura e a caixa tremeria
                 horizontalAlignment: Text.AlignRight
                 text: win.time(win.player?.position ?? 0)
@@ -168,7 +174,7 @@ PanelWindow {
             }
 
             Label {
-                visible: !win.osd && win.player === null
+                visible: !win.osd && !win.showMusic
                 text: Qt.formatDateTime(clock.date, "HH:mm")
             }
         }

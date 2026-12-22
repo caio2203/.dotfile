@@ -46,7 +46,7 @@ brilho mostram um OSD (`hypr/scripts/osd.sh`) na ilha central.
 
 ## Ilha central
 
-`quickshell/` desenha a caixa no centro da barra: hora, música do Spotify (clique abre a janela com capa e controles) e OSD.
+`quickshell/` desenha a caixa no centro da barra: hora, música do Spotify (clique abre a janela com capa e controles; botão direito alterna música e hora) e OSD.
 Sem ela rodando, o OSD volta para o mako.
 
 ## Gerado e não versionado
