@@ -94,6 +94,7 @@ Edite `theme/palette.env`, rode `theme/render.sh` e recarregue os apps.
 
 ## Versionamento
 
+- Depois de clonar, ative o hook que confere as mensagens de commit: `git config core.hooksPath .githooks`.
 - `main` só recebe etapas testadas e aprovadas; cada uma ganha uma tag (`etapa-0`, `etapa-1`, ...).
 - O trabalho de cada etapa acontece num branch próprio (`etapa-N-nome`) e entra na `main` só depois de aprovado.
 - Como o stow aponta para este diretório, trocar de branch ou tag muda a configuração em uso.

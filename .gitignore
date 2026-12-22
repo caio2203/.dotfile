@@ -1,0 +1,8 @@
+# ícone da pasta no Dolphin
+.directory
+
+# configuração local de ferramentas: fica só nesta máquina
+/.claude/
+/CLAUDE.md
+/AGENTS.md
+/.cursor/

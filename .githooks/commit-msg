@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Só o dono pode constar como autor: rejeita co-autoria e menções a ferramentas de IA.
+set -euo pipefail
+
+if grep -v '^#' "$1" | grep -qiE 'claude|anthropic|co-authored-by|generated (with|by)|openai|chatgpt|codex|copilot|\bgpt-|\bIA\b|\bAI\b'; then
+  echo "Mensagem rejeitada: só o dono pode constar como autor." >&2
+  echo "Remova Co-Authored-By, links de sessão e qualquer menção a IA." >&2
+  exit 1
+fi
